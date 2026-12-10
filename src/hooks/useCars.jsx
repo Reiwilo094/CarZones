@@ -1,14 +1,40 @@
 import { useState, useEffect } from 'react';
-import HC1 from '../assets/HC1.png';
-import HC2 from '../assets/HC2.png';
-import HC3 from '../assets/HC3.png';
-import HC4 from '../assets/HC4.png';
-import HC5 from '../assets/HC5.png';
-import HC6 from '../assets/HC6.png';
+
+import bmwX5 from '../assets/bmw.png';
+import toyotaCorolla from '../assets/toyota.png';
+import jeepWrangler from '../assets/jeep.png';
+import fordMondeo from '../assets/mondeo.png';
+import audiA4 from '../assets/audi.png';
+import hyundaiTucson from '../assets/tucson.png';
+import vwGolf from '../assets/golf.png';
+import mercedesC from '../assets/merc.png';
+import fordMustang from '../assets/mustang.png';
+import skodaFabia from '../assets/fabia.png';
+import kiaSportage from '../assets/kia.png';
+import porsche911 from '../assets/porshe.png';
+import seatCordoba from '../assets/seat.png';
+import mazda3 from '../assets/mazda.png';
+import citroenC3 from '../assets/niszczyciel.png';
 
 export const API_URL = 'https://6b1b1d7711ecea21e8b6e1e5.mockapi.io';
 
-const carImages = [HC1, HC2, HC3, HC4, HC5, HC6];
+const carImagesById = {
+  '1': bmwX5,
+  '2': toyotaCorolla,
+  '3': jeepWrangler,
+  '4': fordMondeo,
+  '5': audiA4,
+  '6': hyundaiTucson,
+  '7': vwGolf,
+  '8': mercedesC,
+  '9': fordMustang,
+  '10': skodaFabia,
+  '11': kiaSportage,
+  '12': porsche911,
+  '13': seatCordoba,
+  '14': mazda3,
+  '15': citroenC3,
+};
 
 export function useCars() {
   const [cars, setCars] = useState([]);
@@ -22,9 +48,9 @@ export function useCars() {
         return res.json();
       })
       .then((data) => {
-        const carsWithImages = data.map((car, index) => ({
+        const carsWithImages = data.map((car) => ({
           ...car,
-          image: carImages[index % carImages.length],
+          image: carImagesById[String(car.id)] || bmwX5,
         }));
         setCars(carsWithImages);
         setLoading(false);

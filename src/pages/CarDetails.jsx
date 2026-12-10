@@ -14,8 +14,12 @@ export default function CarDetails({ user }) {
 
   const car = cars.find((c) => String(c.id) === String(id));
 
-  if (loading) return <p className="text-center py-20 dark:text-gray-300">Ładowanie szczegółów...</p>;
-  if (!car) return <p className="text-center py-20 text-red-500">Nie znaleziono samochodu.</p>;
+  if (loading) {
+    return <p className="text-center py-20 dark:text-gray-300">Ładowanie szczegółów...</p>;
+  }
+  if (!car) {
+    return <p className="text-center py-20 text-red-500">Nie znaleziono samochodu.</p>;
+  }
 
   const totalPrice = days * car.pricePerDay;
 
@@ -58,26 +62,49 @@ export default function CarDetails({ user }) {
   return (
     <div className="max-w-5xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-2 gap-8">
       <div>
-        <img src={car.image} alt={car.model} className="w-full h-72 object-cover rounded-2xl shadow-lg" />
+        <img
+          src={car.image}
+          alt={car.model}
+          className="w-full h-72 object-cover rounded-2xl shadow-lg"
+        />
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white mt-4">
           {car.brand} {car.model} ({car.year})
         </h1>
         <p className="text-orange-500 font-semibold mt-1">Odbiór: {car.city}</p>
-        <div className="mt-4 space-y-1 text-gray-600 dark:text-gray-300 text-sm">
-          <p>Nadwozie: <strong>{car.category}</strong></p>
-          <p>Paliwo: <strong>{car.fuel}</strong></p>
-          <p>Skrzynia biegów: <strong>{car.transmission}</strong></p>
-          <p>Liczba miejsc: <strong>{car.seats}</strong></p>
+        <div className="mt-4 space-y-1.5 text-gray-600 dark:text-gray-300 text-sm">
+          <p>
+            Nadwozie: <strong>{car.category}</strong>
+          </p>
+          <p>
+            Paliwo: <strong>{car.fuel}</strong>
+          </p>
+          <p>
+            Skrzynia biegów: <strong>{car.transmission}</strong>
+          </p>
+          <p>
+            Moc silnika: <strong>{car.horsepower} KM</strong>
+          </p>
+          <p>
+            Aktualny przebieg: <strong>{Number(car.mileage).toLocaleString('pl-PL')} km</strong>
+          </p>
+          <p>
+            Liczba miejsc: <strong>{car.seats}</strong>
+          </p>
         </div>
       </div>
 
-      <form onSubmit={handleBooking} className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 space-y-4">
+      <form
+        onSubmit={handleBooking}
+        className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 space-y-4"
+      >
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Zarezerwuj ten pojazd</h2>
 
         {error && <p className="text-red-600 bg-red-100 p-3 rounded-lg text-sm">{error}</p>}
 
         <div>
-          <label className="block text-sm font-medium mb-1 dark:text-gray-200">Liczba dni wynajmu:</label>
+          <label className="block text-sm font-medium mb-1 dark:text-gray-200">
+            Liczba dni wynajmu:
+          </label>
           <input
             type="number"
             min="1"
@@ -89,7 +116,9 @@ export default function CarDetails({ user }) {
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1 dark:text-gray-200">Telefon kontaktowy (9 cyfr):</label>
+          <label className="block text-sm font-medium mb-1 dark:text-gray-200">
+            Telefon kontaktowy (9 cyfr):
+          </label>
           <input
             type="tel"
             placeholder="np. 500600700"

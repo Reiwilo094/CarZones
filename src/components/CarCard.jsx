@@ -1,5 +1,13 @@
 import { Link } from 'react-router-dom';
-import { FaGasPump, FaCog, FaUsers, FaMapMarkerAlt, FaArrowRight } from 'react-icons/fa';
+import {
+  FaGasPump,
+  FaCog,
+  FaUsers,
+  FaMapMarkerAlt,
+  FaArrowRight,
+  FaTachometerAlt,
+  FaRoad,
+} from 'react-icons/fa';
 
 export default function CarCard({ car }) {
   return (
@@ -21,7 +29,9 @@ export default function CarCard({ car }) {
             <span className="flex items-center gap-1 text-orange-500 font-semibold">
               <FaMapMarkerAlt /> {car.city}
             </span>
-            <span>{car.category} • {car.year}</span>
+            <span>
+              {car.category} • {car.year}
+            </span>
           </div>
 
           <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
@@ -40,6 +50,14 @@ export default function CarCard({ car }) {
             <div className="flex flex-col items-center gap-1">
               <FaUsers className="text-orange-500" />
               <span>{car.seats} os.</span>
+            </div>
+            <div className="flex flex-col items-center gap-1 pt-1">
+              <FaTachometerAlt className="text-orange-500" />
+              <span>{car.horsepower} KM</span>
+            </div>
+            <div className="flex flex-col items-center gap-1 pt-1 col-span-2">
+              <FaRoad className="text-orange-500" />
+              <span>{Number(car.mileage).toLocaleString('pl-PL')} km</span>
             </div>
           </div>
         </div>
